@@ -101,5 +101,3 @@ st.markdown(
     "- Climate data is an optional second source and is not loaded by default.\n"
     "- Source: Canadian Large Fire Database (Natural Resources Canada).")
 
-st.header("Team")
-st.table([{"Role": r, "Responsibility": d, "Member": m} for r, d, m in TEAM])
