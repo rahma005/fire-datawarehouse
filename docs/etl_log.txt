@@ -1,0 +1,37 @@
+=== 1. EXTRACT ===
+Rows read: 11231   Columns: 16
+
+=== 2. TRANSFORM : cleaning ===
+2.1 Exact duplicate rows removed: 1
+2.4 Date_debut unknown ('0/0/00'): 111
+    Date_detect unknown ('0/0/00'): 5195
+    Rows where Date_debut disagrees with Annee/Mois/Jour (flagged, Annee wins): 45
+    Rows with NO usable full date (kept, year-only): 111
+2.5 Rows with unknown location (lat/long set to NULL): 79
+2.6 Impossible detection delays (<0 or >365 days) set to NULL: 34
+2.7 Region/Zone missing values replaced by 'Unknown'
+
+=== 3. TRANSFORM : enrichment ===
+3.1 Added: season, decade, fire size category, detection delay
+3.2 Cause codes mapped to labels: ['MAN', 'LTG', 'UNK', 'MAN-PB']
+3.3 Province codes without a full name: none
+
+=== 4. BUILD DIMENSIONS & FACT ===
+Dim_Time     :   3457 rows
+Dim_Location :    404 rows
+Dim_Ecology  :    617 rows
+Dim_Cause    :      4 rows
+Fact_Fire    :  11230 rows
+
+=== 5. LOAD ===
+Loaded into fires_dw.db
+
+=== 6. VALIDATE ===
+Source rows (raw)            : 11231
+Fact_Fire rows               : 11230
+Orphan time keys             : 0
+Orphan location keys         : 0
+Orphan ecology keys          : 0
+Orphan cause keys            : 0
+Total area in fact (ha)      : 77307032.8
+Total area in source (ha)    : 77307032.8
